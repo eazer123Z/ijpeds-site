@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IJPEDS - International Journal of Power Electronics and Drive Systems</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a56db;
+            --primary-dark: #1e40af;
+            --primary-light: #3b82f6;
+            --accent: #f59e0b;
+            --dark: #0f172a;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-500: #64748b;
+            --gray-700: #334155;
+            --gray-900: #0f172a;
+            --white: #ffffff;
+            --success: #10b981;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            color: var(--gray-700);
+            line-height: 1.7;
+            background: var(--white);
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--gray-200);
+            z-index: 1000;
+            transition: box-shadow 0.3s;
+        }
+
+        .navbar.scrolled { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span { color: var(--accent); }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray-700);
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .nav-links a:hover { background: var(--gray-100); color: var(--primary); }
+
+        .nav-cta {
+            background: var(--primary) !important;
+            color: var(--white) !important;
+            font-weight: 600 !important;
+        }
+
+        .nav-cta:hover { background: var(--primary-dark) !important; }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray-700);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            padding: 160px 24px 100px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #1a56db 100%);
+            color: var(--white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(59,130,246,0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(245,158,11,0.1) 0%, transparent 40%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-20px, -30px); }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-bottom: 32px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            opacity: 0.85;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .stat-item { text-align: center; }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(26,86,219,0.4); }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.5); }
+
+        .btn-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+        /* ===== SECTIONS ===== */
+        section { padding: 100px 24px; }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            letter-spacing: -0.5px;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--gray-500);
+            margin-top: 12px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ===== ABOUT ===== */
+        .about { background: var(--gray-50); }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-content h3 {
+            font-size: 1.8rem;
+            color: var(--gray-900);
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            margin-bottom: 16px;
+            color: var(--gray-500);
+        }
+
+        .scope-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 24px;
+        }
+
+        .scope-tag {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--gray-700);
+            font-weight: 500;
+        }
+
+        .about-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .about-card {
+            background: var(--white);
+            padding: 28px;
+            border-radius: 16px;
+            border: 1px solid var(--gray-200);
+            transition: all 0.3s;
+        }
+
+        .about-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+
+        .about-card .icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+        }
+
+        .about-card h4 { color: var(--gray-900); margin-bottom: 6px; }
+        .about-card p { font-size: 0.9rem; color: var(--gray-500); }
+
+        /* ===== CURRENT ISSUE ===== */
+        .issue-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .issue-badge {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 24px;
+        }
+
+        .article-card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 16px;
+            padding: 28px;
+            transition: all 0.3s;
+        }
+
+        .article-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.1);
+            border-color: var(--primary-light);
+        }
+
+        .article-pages {
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .article-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .article-authors {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+            line-height: 1.6;
+        }
+
+        /* ===== ANNOUNCEMENTS ===== */
+        .announcements { background: var(--gray-50); }
+
+        .announcement-list { display: flex; flex-direction: column; gap: 20px; }
+
+        .announcement-item {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 32px;
+            border: 1px solid var(--gray-200);
+            transition: all 0.3s;
+        }
+
+        .announcement-item:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.06); }
+
+        .announcement-date {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .announcement-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 12px;
+        }
+
+        .announcement-excerpt {
+            color: var(--gray-500);
+            font-size: 0.95rem;
+        }
+
+        /* ===== SUBMIT ===== */
+        .submit-section {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .submit-section .section-label { color: var(--accent); }
+        .submit-section .section-title { color: var(--white); }
+        .submit-section .section-subtitle { color: rgba(255,255,255,0.7); }
+
+        .submit-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            margin-top: 60px;
+        }
+
+        .step-item { text-align: center; }
+
+        .step-number {
+            width: 56px;
+            height: 56px;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin: 0 auto 16px;
+            color: var(--accent);
+        }
+
+        .step-title {
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .step-desc {
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            color: var(--gray-900);
+            margin-bottom: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .contact-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--gray-100);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-label {
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 2px;
+        }
+
+        .contact-value {
+            color: var(--gray-500);
+            font-size: 0.95rem;
+        }
+
+        .contact-value a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--gray-100);
+            padding: 12px 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--gray-700);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .contact-link:hover { background: var(--primary); color: var(--white); }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--gray-900);
+            color: rgba(255,255,255,0.6);
+            padding: 60px 24px 30px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand .logo { color: var(--white); font-size: 1.3rem; }
+        .footer-brand p { margin-top: 12px; font-size: 0.9rem; line-height: 1.7; }
+
+        .footer h4 {
+            color: var(--white);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .footer ul { list-style: none; }
+
+        .footer ul li { margin-bottom: 8px; }
+
+        .footer ul a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .footer ul a:hover { color: var(--white); }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+        }
+
+        /* ===== INDEXING ===== */
+        .indexing-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .indexing-card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .indexing-card:hover { border-color: var(--primary-light); transform: translateY(-2px); }
+
+        .indexing-name {
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+
+        .indexing-value {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: block; }
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                padding: 20px;
+                border-bottom: 1px solid var(--gray-200);
+            }
+            .hero h1 { font-size: 2.2rem; }
+            .hero-stats { flex-direction: column; gap: 20px; }
+            .about-grid, .contact-grid { grid-template-columns: 1fr; }
+            .about-cards { grid-template-columns: 1fr; }
+            .submit-steps { grid-template-columns: 1fr 1fr; }
+            .articles-grid { grid-template-columns: 1fr; }
+            .indexing-grid { grid-template-columns: 1fr 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .footer-bottom { flex-direction: column; gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="#" class="logo">IJPEDS<span>.</span></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">About</a></li>
+            <li><a href="#current-issue">Current Issue</a></li>
+            <li><a href="#announcements">Announcements</a></li>
+            <li><a href="#indexing">Indexing</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#submit" class="nav-cta">Submit Paper</a></li>
+        </ul>
+        <button class="mobile-toggle" onclick="document.getElementById('navLinks').classList.toggle('active')">☰</button>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">
+            ⚡ SCOPUS & ScimagoJR Indexed Journal
+        </div>
+        <h1>International Journal of Power Electronics and Drive Systems</h1>
+        <p>Advancing research in power electronics, electric drives, and energy systems. Open access, rolling submission, global impact.</p>
+        <div class="btn-group">
+            <a href="#submit" class="btn btn-primary">Submit Your Paper →</a>
+            <a href="#current-issue" class="btn btn-outline">Current Issue</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-number">3.2</div>
+                <div class="stat-label">CiteScore</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">0.270</div>
+                <div class="stat-label">SJR</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">0.639</div>
+                <div class="stat-label">SNIP</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">17</div>
+                <div class="stat-label">Volumes</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-content">
+                <div class="section-label">About the Journal</div>
+                <h3>Empowering Research in Power Electronics</h3>
+                <p>The International Journal of Power Electronics and Drive Systems (IJPEDS), p-ISSN: 2088-8694, e-ISSN: 2722-256X, is the official publication of the Institute of Advanced Engineering and Science (IAES).</p>
+                <p>IJPEDS covers all issues in power electronics, electric drives, and energy systems, featuring cutting-edge research from authors worldwide.</p>
+                <div class="scope-tags">
+                    <span class="scope-tag">Power Electronics</span>
+                    <span class="scope-tag">Electric Drives</span>
+                    <span class="scope-tag">Renewable Energy</span>
+                    <span class="scope-tag">EV Systems</span>
+                    <span class="scope-tag">Motor Drives</span>
+                    <span class="scope-tag">Solar Energy</span>
+                    <span class="scope-tag">Wind Energy</span>
+                    <span class="scope-tag">Battery Chargers</span>
+                    <span class="scope-tag">UPS Systems</span>
+                    <span class="scope-tag">EMI/EMC</span>
+                </div>
+            </div>
+            <div class="about-cards">
+                <div class="about-card">
+                    <div class="icon">📊</div>
+                    <h4>SCOPUS Indexed</h4>
+                    <p>Indexed in SCOPUS and ScimagoJR databases</p>
+                </div>
+                <div class="about-card">
+                    <div class="icon">🔄</div>
+                    <h4>Rolling Submission</h4>
+                    <p>Submit anytime, no deadline restrictions</p>
+                </div>
+                <div class="about-card">
+                    <div class="icon">🌍</div>
+                    <h4>Open Access</h4>
+                    <p>Free worldwide access to all published research</p>
+                </div>
+                <div class="about-card">
+                    <div class="icon">⚡</div>
+                    <h4>Fast Processing</h4>
+                    <p>Efficient review and publication workflow</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CURRENT ISSUE -->
+<section id="current-issue">
+    <div class="container">
+        <div class="issue-header">
+            <div>
+                <div class="section-label">Latest Publications</div>
+                <h2 class="section-title">Current Issue</h2>
+            </div>
+            <div class="issue-badge">Vol. 17, No. 1 — March 2026</div>
+        </div>
+        <div class="articles-grid">
+            <div class="article-card">
+                <div class="article-pages">pp. 11–24</div>
+                <div class="article-title">Advanced Power Semiconductor Device Techniques for Modern Converter Applications</div>
+                <div class="article-authors">P. Kaewnoen, S. Nutwong, N. Hatchavanich, E. Mujjalinvimut</div>
+            </div>
+            <div class="article-card">
+                <div class="article-pages">pp. 195–210</div>
+                <div class="article-title">Control Algorithms for Multi-Phase Synchronous Motor Drive Systems</div>
+                <div class="article-authors">Z. Issabekov, D. Rismukhamedov, K. Shamsutdinov, S. Husanov et al.</div>
+            </div>
+            <div class="article-card">
+                <div class="article-pages">pp. 238–249</div>
+                <div class="article-title">Performance Analysis of Adjustable Speed Drives in Industrial Applications</div>
+                <div class="article-authors">T. Widodo, S. Kamar, H. Luthfiyah, E. Hasrito, S. Hidayat et al.</div>
+            </div>
+            <div class="article-card">
+                <div class="article-pages">pp. 267–281</div>
+                <div class="article-title">Photovoltaic System Optimization Using Advanced Inverter Topologies</div>
+                <div class="article-authors">I.W. Sutaya, I.A.D. Giriantari, W.G. Ariastina, I.N.S. Kumara</div>
+            </div>
+            <div class="article-card">
+                <div class="article-pages">pp. 359–369</div>
+                <div class="article-title">Thermal Performance Analysis of High Power Electronic Converters</div>
+                <div class="article-authors">A.A. Tadjeddine, M. Kamline, L. Smail, S. Djelaila, H. Reriballah</div>
+            </div>
+            <div class="article-card">
+                <div class="article-pages">pp. 370–382</div>
+                <div class="article-title">Battery Charger Design for Electric Vehicle Applications</div>
+                <div class="article-authors">G. Jegadeeswari, R. Sundar, S.P. Manikandan, E. Poovannan et al.</div>
+            </div>
+            <div class="article-card">
+                <div class="article-pages">pp. 453–464</div>
+                <div class="article-title">Wind Energy System Integration with Grid-Tied Inverter Control</div>
+                <div class="article-authors">K.K. Selim, H.S.E. Torad, M.R.A. Eltokhy, H.F.A. Hamed, M. Elzalik</div>
+            </div>
+            <div class="article-card">
+                <div class="article-pages">pp. 487–501</div>
+                <div class="article-title">Induction Motor Drive Efficiency Enhancement Techniques</div>
+                <div class="article-authors">M.A. Sahhouk, M.J.A. Aziz, M.I. Ardani, N.R.N. Idris, T. Sutikno et al.</div>
+            </div>
+            <div class="article-card">
+                <div class="article-pages">pp. 518–532</div>
+                <div class="article-title">Power Quality Improvement Using Active Power Filter Systems</div>
+                <div class="article-authors">B.V. Rajanna, K.R. Krishnaiah, S.P. Girija, S.H. Ahammad et al.</div>
+            </div>
+            <div class="article-card">
+                <div class="article-pages">pp. 553–571</div>
+                <div class="article-title">Permanent Magnet Motor Drive Control for Industrial Automation</div>
+                <div class="article-authors">D.A. Fanego, O.S. Sandini, H.E. Tacca, A.J. Kreiner</div>
+            </div>
+            <div class="article-card">
+                <div class="article-pages">pp. 602–616</div>
+                <div class="article-title">Renewable Energy Integration with Smart Grid Power Electronics</div>
+                <div class="article-authors">D. Erlan, O. Sagi</div>
+            </div>
+            <div class="article-card">
+                <div class="article-pages">pp. 617–628</div>
+                <div class="article-title">Multi-Level Inverter Topology for High Power Applications</div>
+                <div class="article-authors">G. Anusha, A.V.V. Sudhakar, S. Rafikiran, R.R. Deshmukh et al.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ANNOUNCEMENTS -->
+<section class="announcements" id="announcements">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">News & Updates</div>
+            <h2 class="section-title">Announcements</h2>
+        </div>
+        <div class="announcement-list">
+            <div class="announcement-item">
+                <div class="announcement-date">November 6, 2025</div>
+                <div class="announcement-title">Policy on Multiple Submission and Prior Publication</div>
+                <div class="announcement-excerpt">IAES and IPMU are committed to upholding the highest standards of academic integrity. Manuscripts must be original, unpublished, and not under consideration elsewhere. Simultaneous submissions are strictly prohibited.</div>
+            </div>
+            <div class="announcement-item">
+                <div class="announcement-date">February 15, 2025</div>
+                <div class="announcement-title">Guidelines on Self-Citation</div>
+                <div class="announcement-excerpt">Authors should avoid citing their published papers from this publisher whenever possible. Self-citation can raise concerns about academic integrity and result in biased research dissemination.</div>
+            </div>
+            <div class="announcement-item">
+                <div class="announcement-date">February 10, 2024</div>
+                <div class="announcement-title">Multiple Submission Policy Reminder</div>
+                <div class="announcement-excerpt">Multiple submission, or simultaneous submission, refers to the practice of submitting the same manuscript to more than one journal at the same time. This behavior is strictly prohibited as it violates ethical guidelines and journal policies.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- INDEXING -->
+<section id="indexing">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Recognition</div>
+            <h2 class="section-title">Indexing & Metrics</h2>
+            <p class="section-subtitle">Recognized by leading academic databases worldwide</p>
+        </div>
+        <div class="indexing-grid">
+            <div class="indexing-card">
+                <div class="indexing-name">SCOPUS</div>
+                <div class="indexing-value">Indexed since 2010</div>
+            </div>
+            <div class="indexing-card">
+                <div class="indexing-name">ScimagoJR</div>
+                <div class="indexing-value">SJR: 0.270</div>
+            </div>
+            <div class="indexing-card">
+                <div class="indexing-name">CiteScore</div>
+                <div class="indexing-value">3.2</div>
+            </div>
+            <div class="indexing-card">
+                <div class="indexing-name">SNIP</div>
+                <div class="indexing-value">0.639</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SUBMIT -->
+<section class="submit-section" id="submit">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Start Publishing</div>
+            <h2 class="section-title">Submit Your Paper</h2>
+            <p class="section-subtitle">Follow these simple steps to submit your research to IJPEDS</p>
+        </div>
+        <div class="submit-steps">
+            <div class="step-item">
+                <div class="step-number">1</div>
+                <div class="step-title">Register</div>
+                <div class="step-desc">Create an author account on the journal portal</div>
+            </div>
+            <div class="step-item">
+                <div class="step-number">2</div>
+                <div class="step-title">Prepare</div>
+                <div class="step-desc">Use the MS Word or LaTeX template</div>
+            </div>
+            <div class="step-item">
+                <div class="step-number">3</div>
+                <div class="step-title">Submit</div>
+                <div class="step-desc">Upload through the online submission system</div>
+            </div>
+            <div class="step-item">
+                <div class="step-number">4</div>
+                <div class="step-title">Review</div>
+                <div class="step-desc">Peer review and editorial decision</div>
+            </div>
+        </div>
+        <div class="btn-group" style="margin-top: 40px;">
+            <a href="https://ijpeds.iaescore.com/index.php/IJPEDS/about/submissions" class="btn btn-primary" target="_blank">Online Submission →</a>
+            <a href="https://iaescore.com/gfa/ijpeds.docx" class="btn btn-outline" target="_blank">Download Template</a>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="container">
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="section-label">Get in Touch</div>
+                <h3>Contact Us</h3>
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div>
+                        <div class="contact-label">Email</div>
+                        <div class="contact-value"><a href="mailto:ijpeds@iaesjournal.com">ijpeds@iaesjournal.com</a></div>
+                        <div class="contact-value"><a href="mailto:ijpeds.staff@gmail.com">ijpeds.staff@gmail.com</a></div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">🏛️</div>
+                    <div>
+                        <div class="contact-label">Publisher</div>
+                        <div class="contact-value">Institute of Advanced Engineering and Science (IAES)</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📰</div>
+                    <div>
+                        <div class="contact-label">ISSN</div>
+                        <div class="contact-value">p-ISSN: 2088-8694 | e-ISSN: 2722-256X</div>
+                    </div>
+                </div>
+                <div class="contact-links">
+                    <a href="https://iaes.or.id/jurnal/" class="contact-link" target="_blank">🌐 IAES Website</a>
+                    <a href="https://www.scopus.com/sourceid/21100258382" class="contact-link" target="_blank">📊 SCOPUS</a>
+                </div>
+            </div>
+            <div>
+                <div class="section-label">Resources</div>
+                <h3>Quick Links</h3>
+                <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
+                    <a href="https://ijpeds.iaescore.com/index.php/IJPEDS/about/editorialTeam" class="contact-link" target="_blank">👥 Editorial Team</a>
+                    <a href="https://ijpeds.iaescore.com/index.php/IJPEDS/about/editorialPolicies" class="contact-link" target="_blank">📋 Editorial Policies</a>
+                    <a href="https://youtu.be/B9lB-4sZNI4" class="contact-link" target="_blank">🎬 How to Register</a>
+                    <a href="https://youtu.be/hQD9-HeNy1k" class="contact-link" target="_blank">🎬 Submission Guide</a>
+                    <a href="https://iaescore.com/gfa/ijpeds.docx" class="contact-link" target="_blank">📄 Word Template</a>
+                    <a href="https://iaescore.com/gfa/ijpeds.rar" class="contact-link" target="_blank">📄 LaTeX Template</a>
+                    <a href="https://www.scimagojr.com/journalsearch.php?q=21100258382&tip=sid&clean=0" class="contact-link" target="_blank">📊 ScimagoJR</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="#" class="logo">IJPEDS<span>.</span></a>
+            <p>International Journal of Power Electronics and Drive Systems. Advancing research and innovation in power electronics, electric drives, and energy systems worldwide.</p>
+        </div>
+        <div>
+            <h4>Journal</h4>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#current-issue">Current Issue</a></li>
+                <li><a href="#announcements">Announcements</a></li>
+                <li><a href="#indexing">Indexing</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Authors</h4>
+            <ul>
+                <li><a href="#submit">Submit Paper</a></li>
+                <li><a href="https://iaescore.com/gfa/ijpeds.docx" target="_blank">Template</a></li>
+                <li><a href="https://ijpeds.iaescore.com/index.php/IJPEDS/about/editorialPolicies" target="_blank">Policies</a></li>
+                <li><a href="https://ijpeds.iaescore.com/index.php/IJPEDS/about/submissions" target="_blank">Guidelines</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Connect</h4>
+            <ul>
+                <li><a href="mailto:ijpeds@iaesjournal.com">Email Us</a></li>
+                <li><a href="https://iaes.or.id/jurnal/" target="_blank">IAES</a></li>
+                <li><a href="https://www.scopus.com/sourceid/21100258382" target="_blank">SCOPUS</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2026 IJPEDS — Institute of Advanced Engineering and Science</span>
+        <span>p-ISSN: 2088-8694 | e-ISSN: 2722-256X</span>
+    </div>
+</footer>
+
+<script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+        document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 10);
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            e.preventDefault();
+            const target = document.querySelector(a.getAttribute('href'));
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.getElementById('navLinks').classList.remove('active');
+        });
+    });
+</script>
+
+</body>
+</html>
